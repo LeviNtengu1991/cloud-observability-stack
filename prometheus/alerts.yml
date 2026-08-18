@@ -1,0 +1,21 @@
+groups:
+  - name: availability
+    rules:
+      - alert: EndpointDown
+        expr: probe_success == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Endpoint is unavailable"
+          description: "Blackbox probe for {{ $labels.instance }} has failed for more than two minutes."
+          runbook_url: "https://github.com/LeviNtengu1991/cloud-observability-stack/blob/main/docs/runbooks/endpoint-down.md"
+
+      - alert: PrometheusTargetMissing
+        expr: up == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus scrape target is missing"
+          description: "Target {{ $labels.instance }} in job {{ $labels.job }} has been unavailable for five minutes."
