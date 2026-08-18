@@ -33,8 +33,9 @@ Open Prometheus at `http://localhost:9090` and Grafana at `http://localhost:3000
 
 ```bash
 GRAFANA_ADMIN_PASSWORD=validation-only docker compose config --quiet
-docker run --rm -v "$PWD/prometheus:/etc/prometheus:ro" \
-  prom/prometheus:v3.5.0 promtool check config /etc/prometheus/prometheus.yml
+docker run --rm --entrypoint /bin/promtool \
+  -v "$PWD/prometheus:/etc/prometheus:ro" \
+  prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
 ```
 
 ## Customize monitoring
